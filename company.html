@@ -144,11 +144,13 @@
   </div>
   <div class="card brief">
     <h3>Your business brief</h3><span class="req">Fields marked <b class="neg">*</b> are required.</span>
-    <form id="brief" action="https://formsubmit.co/hello@cortextek.ai" method="POST">
-      <input type="hidden" name="_subject" value="Website enquiry">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://cortextek.ai/thanks.html">
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <form id="brief" action="https://api.web3forms.com/submit" method="POST">
+      <!-- Paste your Web3Forms access key here. It is safe to be public. -->
+      <input type="hidden" name="access_key" value="ce001588-cc85-4ed4-9537-c45285b0ff69">
+      <input type="hidden" name="subject" value="Website enquiry">
+      <input type="hidden" name="from_name" value="cortextek.ai website">
+      <input type="hidden" name="redirect" value="https://cortextek.ai/thanks.html">
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label></div>
       <div class="two">
         <label><span>Name <i>*</i></span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
         <label><span>Work email <i>*</i></span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
