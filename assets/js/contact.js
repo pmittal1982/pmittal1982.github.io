@@ -1,6 +1,5 @@
-// Sends the contact form to hello@cortextek.ai through FormSubmit.
-// To switch form service, change the form's action in company.html and ENDPOINT here.
-const ENDPOINT = 'https://formsubmit.co/ajax/hello@cortextek.ai';
+// Sends the contact form to hello@cortextek.ai through Web3Forms.
+// The access key and the address it posts to are set on the form in company.html.
 const INBOX = 'hello@cortextek.ai';
 
 const form = document.getElementById('brief');
@@ -18,17 +17,17 @@ form.addEventListener('submit', async (event) => {
   if (button.disabled) return;
 
   const data = Object.fromEntries(new FormData(form));
-  if (data._honey) return; // filled in by bots only
-  delete data._next;
-  data._replyto = data.email;
-  data._subject = `Website enquiry from ${data.company}`;
+  if (data.botcheck) return; // filled in by bots only
+  delete data.redirect;
+  data.replyto = data.email;
+  data.subject = `Website enquiry from ${data.company}`;
 
   button.disabled = true;
   button.textContent = 'Sending…';
   show('');
 
   try {
-    const response = await fetch(ENDPOINT, {
+    const response = await fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(data),
@@ -43,7 +42,7 @@ form.addEventListener('submit', async (event) => {
     // Nothing the visitor typed is lost: offer the same message as an email.
     const body = `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\nPhone: ${data.phone}\n\n${data.message}`;
     const link = document.createElement('a');
-    link.href = `mailto:${INBOX}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`;
+    link.href = `mailto:${INBOX}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
     link.textContent = `email it to ${INBOX}`;
     show('bad', 'Your brief was not sent. Please try again, or ', link, '.');
   } finally {
